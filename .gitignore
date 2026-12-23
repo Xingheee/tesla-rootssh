@@ -1,0 +1,35 @@
+# ── 构建产物 ──
+bin/
+obj/
+publish/
+*.dll
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+
+# ── Windows 内嵌 Python runtime（78MB，需自行准备，见 README）──
+win/scripts/runtime/
+
+# ── macOS ──
+mac/.venv/
+mac/app/RootSSH.app/
+mac/app/RootSSH.app/Contents/Resources/scripts/_vendor/
+*.dmg
+*.app/Contents/_CodeSignature/
+__pycache__/
+*.pyc
+
+# ── 运行时生成 ──
+mac/fixip.sh
+mac/agent_srv.log
+mac/rev_ssh.log
+mac/job.txt
+mac/remote/
+*.pid
+
+# ── 系统 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
