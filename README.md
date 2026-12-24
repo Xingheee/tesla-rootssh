@@ -178,6 +178,11 @@ mac/allplay-auto-build.sh --jobs 8 --deploy
 `libQtCore` / `libc`，自动推导布局与注入偏移、准备匹配的 Qt 头文件并编译打包；
 不会写入车机 rootfs。完整说明与限制见 allplay-tesla 的 `AUTO_BUILD.md`。
 
+> **已整合：** allplay-tesla 的 macOS 原生应用 **AllPlay Auto** 现在已经把本项目的
+> Root 通道（U 盘触发 / SSH 隧道）、车机配置、Root 终端、车机文件与 AI 帮改五个页面
+> 集成在同一个 SwiftUI 应用里，不需要再单独打开本应用。请见 allplay-tesla 的
+> `mac/README.md` 与 `mac/DESIGN.md`。
+
 ---
 
 ## 五个页面
