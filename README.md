@@ -19,6 +19,7 @@ Windows 版（C# / .NET 10 WinForms）与 macOS 版（SwiftUI）功能与中文�
 - [双平台对照](#双平台对照)
 - [仓库结构](#仓库结构)
 - [快速开始](#快速开始)
+- [配合 allplay-tesla 自动构建](#配合-allplay-tesla-自动构建)
 - [五个页面](#五个页面)
 - [从源码构建](#从源码构建)
 - [实现细节与已知坑](#实现细节与已知坑)
@@ -156,6 +157,26 @@ sudo .venv/bin/python make_usb.py --device /dev/rdiskN --yes --ips "192.168.x.y"
 .venv/bin/python make_usb.py --image tesla_trigger.img --size-mb 64
 .venv/bin/python make_usb.py --hex          # 只看 512 字节载荷扇区
 ```
+
+---
+
+## 配合 allplay-tesla 自动构建
+
+隧道建立后（`127.0.0.1:2200` 可用 root 登录），如果同级的
+[allplay-tesla](https://github.com/Xingheee/allplay-tesla) 已经就位，可以直接复用本项目的
+`id_tesla` 私钥，一条命令完成固件指纹提取、编译、打包（加 `--deploy` 还会部署并按指南验收）：
+
+```sh
+mac/allplay-auto-build.sh --jobs 8
+mac/allplay-auto-build.sh --jobs 8 --deploy
+```
+
+它只是把 `--ssh-key mac/ssh/id_tesla` 传给 allplay-tesla 的
+`scripts/auto-build.sh`。也可以直接进入 allplay-tesla 运行该脚本，它会自动寻找
+`../tesla-rootssh/mac/ssh/id_tesla`（Windows 版为 `win/scripts/ssh/id_tesla`）。
+两种方式都会读取车机当前实际映射的 `libQtCarGUI` / `libQtCarUIFramework` /
+`libQtCore` / `libc`，自动推导布局与注入偏移、准备匹配的 Qt 头文件并编译打包；
+不会写入车机 rootfs。完整说明与限制见 allplay-tesla 的 `AUTO_BUILD.md`。
 
 ---
 
