@@ -25,12 +25,14 @@ echo "[3/5] 安装运行依赖到 _vendor ..."
 find "$SCRIPTS/_vendor" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
 
 echo "[4/5] Info.plist + 图标 ..."
-cp app/Info.plist "$APP/Contents/Info.plist"
-cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp app/RootSSH/Info.plist "$APP/Contents/Info.plist"
+cp ../assets/mac-AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 echo "[5/5] ad-hoc 签名 ..."
+xattr -cr "$APP" 2>/dev/null || true
 codesign --force --deep --sign - "$APP"
-codesign --verify --verbose=2 "$APP" 2>&1 | tail -2
+xattr -cr "$APP" 2>/dev/null || true
+codesign --verify --deep --strict --verbose=2 "$APP"
 
 echo "[✓] 构建完成: $APP"
 du -sh "$APP"
